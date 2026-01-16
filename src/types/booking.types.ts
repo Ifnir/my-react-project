@@ -10,4 +10,5 @@ export type Booking = {
   who_booked?: string
   created_at: string
   updated_at: string
+  approved?: boolean
 }
