@@ -11,6 +11,8 @@ import { Plus } from "lucide-react";
 import { useState } from "react";
 import { InventoryForm } from "@/pages/admin/InventoryPage";
 import { useProfile } from "@/hooks/useProfile";
+import { CreateUserForm } from "@/pages/admin/forms/CreateUserForm";
+import { OrganizationForm } from "@/pages/admin/Organization";
 
 // Her kan du importere dine specifikke formularer
 // import { UserForm } from "./forms/UserForm";
@@ -55,11 +57,14 @@ export function AddEntryModal({ activeSection, selectedOrgId }: { activeSection:
         
         <div className="grid gap-4 py-4">
           {activeSection === "users" && (
-             <p>User Form placeholder...</p>
+             <CreateUserForm
+              onSuccess={() => setOpen(false)} defaultOrgId={(selectedOrgId && selectedOrgId !== "all") 
+                ? selectedOrgId 
+                : profile.organization_id}             />
           )}
           
-          {activeSection === "organizations" && (
-             <p>Organization Form placeholder...</p>
+          {activeSection === "organizations" && profile && (
+            <OrganizationForm onSuccess={() => setOpen(false)} />
           )}
 
           {/* RETTELSE HER: Ingen ekstra DialogContent eller DialogHeader */}

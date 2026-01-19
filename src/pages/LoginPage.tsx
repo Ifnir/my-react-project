@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
-import { signIn } from "../api/auth.api"
+import { signIn, signUp } from "../api/auth.api"
 import { useAuth } from "../auth/AuthProvider"
 
 export function LoginPage() {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
+  const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
   const { user } = useAuth()
 
@@ -18,6 +19,20 @@ export function LoginPage() {
       navigate("/", { replace: true })
     }
   }, [user, navigate])
+
+  async function handleSignup() {
+    setLoading(true)
+    try {
+      // Vi kalder tilmeldingen (husk at din signUp skal håndtere profil-oprettelse)
+      await signUp(email, password)
+      alert("Tjek din email for bekræftelse!")
+      navigate("/login")
+    } catch (error) {
+      alert("Fejl ved oprettelse: " + (error as any).message)
+    } finally {
+      setLoading(false)
+    }
+  }
 
   return (
     <>
@@ -73,6 +88,18 @@ export function LoginPage() {
           <button className="w-full py-2 rounded bg-blue-800 text-white hover:bg-blue-700 transition">
             Continue with Facebook
           </button>
+          {/* Signup button */}
+        <button 
+          className="w-full mb-4 py-3 rounded bg-orange-500 text-white font-bold hover:bg-orange-600 transition disabled:opacity-50" 
+          onClick={handleSignup}
+          disabled={loading}
+        >
+          {loading ? "Opretter..." : "Opret konto"}
+        </button>
+
+
+          
+
           <Link to="/">
             <button className="w-full py-2 rounded bg-green-700 text-white hover:bg-green-600 transition">
               Back
@@ -84,3 +111,4 @@ export function LoginPage() {
     </>
   )
 }
+

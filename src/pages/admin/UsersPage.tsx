@@ -35,7 +35,7 @@ export function UsersPage({ activeSection, selectedOrgId }: { activeSection: str
               <TableRow key={user.id}>
                 <TableCell className="font-medium">{user.full_name}</TableCell>
                 <TableCell>{user.email}</TableCell>
-                <TableCell className="text-muted-foreground">{user.organizations?.name || "Ingen organisation"}</TableCell>
+                <TableCell className="text-muted-foreground">{user.organization_name || "Ingen organisation"}</TableCell>
                 <TableCell>
                   <Button variant="ghost" size="icon">
                     <MoreHorizontal className="w-4 h-4" />

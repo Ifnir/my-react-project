@@ -14,3 +14,34 @@ export async function getOrganizations(): Promise<Organization[]> {
   if (error) throw error
   return data
 }
+
+export async function updateOrganization(id: string, updates: Partial<{ name: string }>) {
+  const { data, error } = await supabase
+    .from("organizations")
+    .update(updates)
+    .eq("id", id);
+
+  if (error) throw error;
+  return data;
+}
+
+export async function createOrganization(name: string) {
+  const { data, error } = await supabase
+    .from("organizations")
+    .insert([{ name }])
+    .select()
+    .single();
+
+  if (error) throw error;
+  return data;
+}
+
+export async function deleteOrganization(id: string) {
+  const { data, error } = await supabase
+    .from("organizations")
+    .delete()
+    .eq("id", id);
+
+  if (error) throw error;
+  return data;
+}
